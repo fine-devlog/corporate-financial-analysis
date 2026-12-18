@@ -1,6 +1,6 @@
-# 四季報ツールで Docker を体験する（ハンズオン）
+# 企業データ分析ツールで Docker を体験する（ハンズオン）
 
-自分で作った四季報ツールを Docker で動かしながら、Docker の仕組みをなんとなくつかむための手順です。
+自分で作った企業データ分析ツールを Docker で動かしながら、Docker の仕組みをなんとなくつかむための手順です。
 所要時間は30分ほど。コマンドはすべて **PowerShell** で打ちます。
 
 ---
@@ -10,7 +10,7 @@
 | 言葉 | たとえ | このツールでは |
 |---|---|---|
 | **Dockerfile** | 料理のレシピ | `Dockerfile`（Python を入れて、ライブラリを入れて、コードを入れて…という手順書） |
-| **イメージ** | レシピどおりに作った「冷凍食品」。何個でも同じものを温められる | `shikiho-tool:latest`（アプリ一式が入った箱の型） |
+| **イメージ** | レシピどおりに作った「冷凍食品」。何個でも同じものを温められる | `company-data-tool:latest`（アプリ一式が入った箱の型） |
 | **コンテナ** | 冷凍食品を温めて、実際に食べている状態 | 実際に動いているアプリ（止めたり消したりできる） |
 | **ポート** | 箱の窓口の番号 | 箱の中の 8501番 を、自分のPCの 8502番 につなぐ |
 | **ボリューム** | 箱の外から物を貸し出す | `secrets.toml` を「読み取り専用」で貸す（箱には入れない） |
@@ -40,7 +40,7 @@ docker compose build
 - `Dockerfile` の手順が上から順に実行されます。1行ごとの結果は **レイヤー** として保存されます。
 - 作ったイメージを確認：
   ```powershell
-  docker image ls shikiho-tool
+  docker image ls company-data-tool
   ```
   サイズは約1.2GB（Python・ライブラリ・日本語フォントの分）。
 
@@ -60,7 +60,7 @@ docker compose build
 docker compose up -d
 ```
 - `-d` は「裏で動かしておく」という意味
-- ブラウザで **http://localhost:8502** を開くと、いつもの四季報ツールが出る
+- ブラウザで **http://localhost:8502** を開くと、いつもの企業データ分析ツールが出る
 
 ### 🔍 動いている箱を見てみる
 ```powershell
@@ -113,7 +113,7 @@ docker compose run --rm ingest --start 2026-06-26 --end 2026-06-26 --dry-run --l
 ## 7. 片付け（ディスクを空けたいとき）
 ```powershell
 docker compose down
-docker image rm shikiho-tool
+docker image rm company-data-tool
 ```
 
 ---

@@ -120,7 +120,7 @@ create policy "results_update_admin" on results
   with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 
 -- ===========================================================================
--- quiz_answers: 四季報クイズを解いた記録（1回答＝1行）
+-- quiz_answers: 企業データクイズを解いた記録（1回答＝1行）
 -- 自分の記録だけ読める・書ける。閲覧専用（role='viewer'）は書けない
 -- ===========================================================================
 create table if not exists quiz_answers (

@@ -329,7 +329,7 @@ def test_unknown_company_goes_to_manual_input(make_app):
 
 def test_sidebar_guide_on_every_page(make_app):
     at = make_app("title")
-    assert any(s.value == "📖 四季報ミニガイド" for s in at.sidebar.subheader)
+    assert any(s.value == "📖 読み方ミニガイド" for s in at.sidebar.subheader)
     at.sidebar.selectbox(key="sidebar_guide_item").set_value("平均年収").run()
     assert any("【従業員】欄" in i.value for i in at.sidebar.info)
 
@@ -579,7 +579,7 @@ def test_all_industries_falls_back_to_all_samples(make_app):
 
 
 # ---------------------------------------------------------------------------
-# 四季報クイズ
+# 企業データクイズ
 # ---------------------------------------------------------------------------
 def _answer_current(at, correct=True):
     """今の問題に答える（correct=False なら、わざとまちがえる）。"""

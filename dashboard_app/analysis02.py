@@ -1231,7 +1231,7 @@ AIによる要約は、事実と異なる内容や重要な情報の抜け落ち
 MENU_ITEMS = {
     "company": ("📊 企業データを見る",
                 "業界を選んで（全企業まとめても可）、企業の数字を業界の中央値と比べます。"),
-    "quiz": ("🎯 四季報と企業データに関するクイズをする",
+    "quiz": ("🎯 企業データクイズをする",
              "四季報のどこを見ればいいか、数字をどう読むかを、1回5問のクイズで覚えます。解いた記録が残ります。"),
 }
 
@@ -2095,7 +2095,7 @@ def page_result():
             st.warning(f"スコアに使えた指標が{scored}個しかありません。評価の信頼性は低めです。")
 
     if detail:
-        st.subheader("四季報見出しの分析")
+        st.subheader("記者コメント見出しの分析")
         c = detail.get("company")
         market_sentiment = detail.get("market_sentiment")
         relative = detail.get("relative")
@@ -2206,7 +2206,7 @@ def is_mobile_device() -> bool:
 
 
 def render_sidebar_guide():
-    """【追加】どの画面からでも開ける四季報ミニガイド。
+    """【追加】どの画面からでも開ける読み方ミニガイド。
 
     パソコン：サイドバーに常に表示（画面が広いので邪魔にならない）。
     スマホ  ：サイドバーは圧迫感があるので使わず、画面右上のボタンから小窓で開く。
@@ -2214,11 +2214,11 @@ def render_sidebar_guide():
     if is_mobile_device():
         _, right = st.columns([3, 1])
         with right:
-            with st.popover("📖 四季報ミニガイド", width="stretch"):
+            with st.popover("📖 読み方ミニガイド", width="stretch"):
                 _render_guide_body("popover_guide_item")
         return
     with st.sidebar:
-        st.subheader("📖 四季報ミニガイド")
+        st.subheader("📖 読み方ミニガイド")
         st.caption("知りたい情報が会社四季報のどこにあるかを確認できます。")
         _render_guide_body("sidebar_guide_item")
 
@@ -2250,7 +2250,7 @@ def page_help():
 
     with tab_where:
         st.write("このツールで使う情報が、会社四季報のどの欄に書いてあるかの一覧です。"
-                 "画面左のサイドバーの「四季報ミニガイド」からも、いつでも確認できます。")
+                 "画面左のサイドバーの「読み方ミニガイド」からも、いつでも確認できます。")
         render_location_table([x["item"] for x in shikiho_guide.SHIKIHO_LOCATIONS])
 
     with tab_video:
@@ -2414,7 +2414,7 @@ def page_admin():
 
 
 # ---------------------------------------------------------------------------
-# 四季報クイズ（ヘルプの内容をクイズで覚える）
+# 企業データクイズ（ヘルプの内容をクイズで覚える）
 #   問題と出題の選び方は quiz_bank.py。ここは画面と、解いた記録の読み書き。
 #   記録はログインした人ごとに Supabase の quiz_answers に保存する（閲覧専用アカウントは保存しない）。
 # ---------------------------------------------------------------------------
@@ -2654,7 +2654,7 @@ def render_quiz_home(history: list):
 
 
 def page_quiz():
-    st.title("🎯 四季報と企業データのクイズ")
+    st.title("🎯 企業データクイズ")
     history = load_quiz_history()
     note = st.session_state.get("quiz_storage_note")
     if note == "viewer":

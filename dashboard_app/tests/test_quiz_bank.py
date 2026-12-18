@@ -1,4 +1,4 @@
-"""quiz_bank.py（四季報クイズの問題と出題の選び方）のテスト。"""
+"""quiz_bank.py（企業データクイズの問題と出題の選び方）のテスト。"""
 import random
 
 import pytest
